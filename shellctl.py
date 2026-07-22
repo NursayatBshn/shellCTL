@@ -37,7 +37,7 @@ match args.command:
         current()
 
     case "switch":
-        switch_shell(args.name)
+        switch_shell(args)
 
     case _:
         parser.print_help()

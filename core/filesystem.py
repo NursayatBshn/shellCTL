@@ -31,3 +31,9 @@ def create_symlink(source: Path, destination: Path) -> None:
 
     ensure_parent(destination)
     destination.symlink_to(source)
+
+def remove_symlink(path: Path) -> None:
+    """Удаляет символическую ссылку."""
+
+    if path.is_symlink():
+        path.unlink()
