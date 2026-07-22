@@ -30,7 +30,7 @@ def create_symlink(source: Path, destination: Path) -> None:
     """Создает символическую ссылку."""
 
     ensure_parent(destination)
-    destination.symlink_to(source)
+    destination.symlink_to(source.resolve())
 
 def remove_symlink(path: Path) -> None:
     """Удаляет символическую ссылку."""

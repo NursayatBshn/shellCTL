@@ -14,7 +14,7 @@ def load_metadata(shell_path: Path) -> dict:
         return json.load(f)
 
 
-def validate_metadata(data: dict) -> bool:
+def validate_metadata(data: dict) -> None:
     required = (
         "name",
         "author",
@@ -24,5 +24,12 @@ def validate_metadata(data: dict) -> bool:
         "wm",
         "description"
     )
+
+    missing = [k for k in required if k not in data]
+
+    if missing:
+        raise MetadataError(
+            f"Missing metadata fields: {', '.join(missing)}"
+        )
 
     return all(key in data for key in required)

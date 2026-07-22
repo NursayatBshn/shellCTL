@@ -1,4 +1,14 @@
-core/__pycache__
-commands/__pycache__
-__pycache__
-.vscode
+# Python
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
